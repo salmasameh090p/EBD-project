@@ -8,6 +8,7 @@
 | Omar Ehab | 22002520 | Tut 2 | OmarEhab-26 |
 | Adham Amer | 22002451 | Tut 2 | adhamamer7 |
 | Ibrahim Hathout | 19002463 | Tut 2 | ibrahimhathout-05 |
+| Karim Hazim | 22002489 |tut 2 | karimhazimmo-oss |
 
 ## 2. The idea
 
@@ -22,7 +23,6 @@ Everything the complete product could do, including features we will not build i
 - Chat between host and traveler
 - Photo uploads for listings
 - Availability calendar for hosts
-- Saved favorites and wishlists
 - Recommendations and AI trip suggestions
 - Admin panel to moderate listings and reviews
 - Notifications by email and in the app
@@ -58,6 +58,13 @@ Everything the complete product could do, including features we will not build i
 - **What is stored:** A `Review` document with the listing id, the traveler's user id, the rating and the comment.
 - **Routes:** `POST /api/reviews`, `GET /api/reviews/listing/:id`, `PUT /api/reviews/:id`, `DELETE /api/reviews/:id`
 
+### Use case 5: Traveler saves and removes favorite listings
+
+- **What the user does:** A logged-in traveler clicks a heart button on a listing to save it as a favorite, and clicks it again (or uses a remove button on a "My favorites" page) to remove it.
+- **What they see:** The heart on the listing is filled when it is saved. The listing appears on the "My favorites" page, and disappears from it when removed.
+- **What is stored:** A `Favorite` document with the traveler's user id and the listing id. Saving creates the document, and removing deletes it.
+- **Routes:** `POST /api/favorites`, `GET /api/favorites/mine`, `DELETE /api/favorites/:id`
+
 ## 4. Who owns what
 
 | Use case | Owner |
@@ -66,6 +73,7 @@ Everything the complete product could do, including features we will not build i
 | 2. Host creates, edits and deletes a listing | Omar Ehab |
 | 3. Traveler books or cancels a listing | Adham Amer |
 | 4. Traveler writes, edits and deletes a review | Ibrahim Hathout |
+| 5. Traveler saves and removes favorite listings | Karim Hazim |
 
 ## 5. Data model
 
@@ -117,6 +125,15 @@ const reviewSchema = new mongoose.Schema(
     traveler: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     rating: { type: Number, required: true, min: 1, max: 5 },
     comment: { type: String },
+  },
+  { timestamps: true }
+);
+
+// models/Favorite.js
+const favoriteSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    listing: { type: mongoose.Schema.Types.ObjectId, ref: "Listing", required: true },
   },
   { timestamps: true }
 );
