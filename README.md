@@ -8,7 +8,7 @@
 | Omar Ehab | 22002520 | Tut 2 | OmarEhab-26 |
 | Adham Amer | 22002451 | Tut 2 | adhamamer7 |
 | Ibrahim Hathout | 19002463 | Tut 2 | ibrahimhathout-05 |
-| Karim Hazim | 22002489 |tut 2 | karimhazimmo-oss |
+| Karim Hazim | 22002489 |Tut 2 | karimhazimmo-oss |
 
 ## 2. The idea
 
