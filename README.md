@@ -141,4 +141,52 @@ const favoriteSchema = new mongoose.Schema(
 
 ## 6. Run it locally
 
-[To be filled in for Submission 2: the commands to start the back end and the front end, and every variable `.env` needs.]
+You need Node.js and npm installed, and a MongoDB Atlas database.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/salmasameh090p/EBD-project.git
+cd EBD-project
+```
+
+### 2. Create `backend/.env`
+
+Copy `backend/.env.example` to `backend/.env` and fill in a value for every variable:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+On Windows (Command Prompt), use `copy backend\.env.example backend\.env` instead.
+
+| Variable | What it is for | Example |
+|---|---|---|
+| `MONGODB_URI` | The connection string of the MongoDB database the API reads and writes. The API stops if it cannot connect. | `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/bookaway` |
+| `JWT_SECRET` | The secret key used to sign and check the JWT tokens that identify logged-in users. Any long random string. | `a-long-random-string` |
+
+Never commit `backend/.env`. It is listed in `backend/.gitignore`.
+
+### 3. Start the back end
+
+In a terminal, from the repository folder:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+The API runs on http://localhost:3000. Check it with http://localhost:3000/api/health, which answers `{ "status": "ok" }`.
+
+### 4. Start the front end
+
+In a second terminal, from the repository folder:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the address Vite prints, http://localhost:5173 by default. Keep the back end running at the same time.
