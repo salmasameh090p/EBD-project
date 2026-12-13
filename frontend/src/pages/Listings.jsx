@@ -19,6 +19,7 @@ export default function Listings() {
           <h3>{listing.title}</h3>
           <p>{listing.type} in {listing.city}, price {listing.price}, capacity {listing.capacity}</p>
           <p>{listing.description}</p>
+          <Link to={`/listings/${listing._id}`}>Book</Link>
         </div>
       ))}
     </div>
