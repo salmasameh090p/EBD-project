@@ -2,6 +2,10 @@ const Listing = require("../models/Listing");
 
 exports.createListing = async (req, res) => {
   try {
+        // only hosts can create listings
+    if (req.user.role !== "host") {
+      return res.status(403).json({ message: "Only hosts can create listings" });
+    }
     const { type, title, description, city, price, date, capacity } = req.body;
     // the host comes from the token, not from the form
     const listing = await Listing.create({

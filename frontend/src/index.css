@@ -109,3 +109,23 @@ button:hover {
   border-radius: 8px;
   font-size: 14px;
 }
+
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  background: #fffaf3;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar button {
+  padding: 8px 14px;
+}
+
+.navbar-user {
+  margin-left: auto;
+  font-weight: 600;
+}
