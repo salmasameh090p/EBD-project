@@ -1,8 +1,9 @@
 :root {
-  --brand: #ff385c;
-  --text: #222222;
-  --muted: #717171;
-  --border: #dddddd;
+  --brand: #8b5e3c;
+  --brand-hover: #6f4a2e;
+  --text: #3b2a1e;
+  --muted: #8a7767;
+  --border: #e3d5c3;
   --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
   --font-heading: "Playfair Display", Georgia, serif;
 }
@@ -16,7 +17,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   color: var(--text);
-  background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 35%, #c471ed 70%, #7f53ac 100%);
+  background: linear-gradient(135deg, #f3e9dc 0%, #e6d3ba 55%, #d2b999 100%);
   background-attachment: fixed;
 }
 
@@ -32,7 +33,7 @@ body {
 h1 {
   font-family: var(--font-heading);
   font-size: 40px;
-  color: #ffffff;
+  color: var(--text);
   margin: 24px;
 }
 
@@ -50,9 +51,10 @@ a:hover {
   max-width: 420px;
   margin: 60px auto;
   padding: 36px 32px;
-  background: #ffffff;
+  background: #fffaf3;
+  border: 1px solid var(--border);
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 50px rgba(90, 60, 30, 0.18);
 }
 
 .auth-card h1 {
@@ -72,9 +74,10 @@ select {
   padding: 14px;
   font-family: var(--font-body);
   font-size: 16px;
-  border: 1px solid #b0b0b0;
+  color: var(--text);
+  border: 1px solid #cdb9a0;
   border-radius: 10px;
-  background: #ffffff;
+  background: #fbf4e9;
 }
 
 input:focus,
@@ -96,12 +99,12 @@ button {
 }
 
 button:hover {
-  background: #e31c5f;
+  background: var(--brand-hover);
 }
 
 .error {
-  color: #c13515;
-  background: #fff1ef;
+  color: #9b2c1c;
+  background: #fbe9e4;
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 14px;
