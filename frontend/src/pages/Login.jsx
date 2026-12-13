@@ -1,3 +1,40 @@
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+
 export default function Login() {
-  return <div></div>
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    const res = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      setError(data.message);
+      return;
+    }
+    localStorage.setItem("token", data.token);
+    navigate("/");
+  };
+
+  return (
+    <div>
+      <h1>Log in</h1>
+      <form onSubmit={handleSubmit}>
+        <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
+        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
+        <button type="submit">Log in</button>
+      </form>
+      {error && <p>{error}</p>}
+      <p>No account? <Link to="/register">Register</Link></p>
+    </div>
+  );
 }
