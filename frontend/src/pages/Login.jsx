@@ -26,14 +26,14 @@ export default function Login() {
   };
 
   return (
-    <div>
+    <div className="auth-card">
       <h1>Log in</h1>
       <form onSubmit={handleSubmit}>
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
         <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
         <button type="submit">Log in</button>
       </form>
-      {error && <p>{error}</p>}
+      {error && <p className="error">{error}</p>}
       <p>No account? <Link to="/register">Register</Link></p>
     </div>
   );

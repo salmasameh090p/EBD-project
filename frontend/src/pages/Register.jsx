@@ -26,7 +26,7 @@ export default function Register() {
   };
 
   return (
-    <div>
+    <div className="auth-card">
       <h1>Register</h1>
       <form onSubmit={handleSubmit}>
         <input name="name" placeholder="Name" value={form.name} onChange={handleChange} />
@@ -38,7 +38,7 @@ export default function Register() {
         </select>
         <button type="submit">Sign up</button>
       </form>
-      {error && <p>{error}</p>}
+      {error && <p className="error">{error}</p>}
       <p>Already have an account? <Link to="/login">Log in</Link></p>
     </div>
   );
