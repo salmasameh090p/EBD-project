@@ -109,3 +109,48 @@ button:hover {
   border-radius: 8px;
   font-size: 14px;
 }
+
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.home h1 {
+  margin: 0 0 8px;
+  font-size: 56px;
+}
+
+.tagline {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.search-bar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: left;
+  background: #fffaf3;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(90, 60, 30, 0.18);
+}
+
+.search-bar label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 160px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.search-bar button {
+  min-width: 140px;
+}
