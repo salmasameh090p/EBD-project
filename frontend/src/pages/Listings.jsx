@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 export default function Listings() {
   const [listings, setListings] = useState([]);
+  const [params] = useSearchParams();
 
   useEffect(() => {
     fetch("http://localhost:3000/api/listings")
@@ -10,11 +11,24 @@ export default function Listings() {
       .then((data) => setListings(data));
   }, []);
 
+  // read what the home page search sent
+  const city = (params.get("city") || "").trim().toLowerCase();
+  const maxPrice = Number(params.get("maxPrice")) || Infinity;
+  const guests = Number(params.get("guests")) || 1;
+
+  const results = listings.filter(
+    (listing) =>
+      listing.city.toLowerCase().includes(city) &&
+      listing.price <= maxPrice &&
+      listing.capacity >= guests
+  );
+
   return (
     <div className="auth-card">
       <h1>Listings</h1>
       <p><Link to="/my-listings">My listings</Link></p>
-      {listings.map((listing) => (
+      {results.length === 0 && <p>No listings found.</p>}
+      {results.map((listing) => (
         <div key={listing._id}>
           <h3>{listing.title}</h3>
           <p>{listing.type} in {listing.city}, price {listing.price}, capacity {listing.capacity}</p>
