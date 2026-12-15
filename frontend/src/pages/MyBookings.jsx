@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { API_URL } from "../config.js";
 
-const API = "http://localhost:3000/api/bookings";
+const API = `${API_URL}/bookings`;
 
 export default function MyBookings() {
   const token = localStorage.getItem("token");
