@@ -8,6 +8,7 @@ import Listings from './pages/Listings.jsx'
 import MyListings from './pages/MyListings.jsx'
 import BookListing from './pages/BookListing.jsx'
 import MyBookings from './pages/MyBookings.jsx'
+import MyFavorites from './pages/MyFavorites.jsx'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/my-listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
         <Route path="/listings/:id" element={<ProtectedRoute><BookListing /></ProtectedRoute>} />
         <Route path="/my-bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+        <Route path="/my-favorites" element={<ProtectedRoute><MyFavorites /></ProtectedRoute>} />
       </Routes>
     </>
   )

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { API_URL } from "../config.js";
+import FavoriteButton from "../components/FavoriteButton.jsx";
 
 export default function Listings() {
   const [listings, setListings] = useState([]);
@@ -36,6 +37,7 @@ export default function Listings() {
           <p>{listing.description}</p>
           {listing.date && <p>Date: {listing.date.slice(0, 10)}</p>}
           <Link to={`/listings/${listing._id}`}>Book</Link>
+          <FavoriteButton listingId={listing._id} />
         </div>
       ))}
     </div>

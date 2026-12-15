@@ -25,6 +25,7 @@ export default function Navbar() {
         <>
           {user.role === "host" && <Link to="/my-listings">My listings</Link>}
           {user.role === "traveler" && <Link to="/my-bookings">My bookings</Link>}
+          {user.role === "traveler" && <Link to="/my-favorites">My favorites</Link>}
           <span className="navbar-user">{user.name}</span>
           <button onClick={handleLogout}>Log out</button>
         </>
