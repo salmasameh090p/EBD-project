@@ -11,6 +11,7 @@ app.use(express.json());
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/listings", require("./routes/listings"));
 app.use("/api/bookings", require("./routes/bookings"));
+app.use("/api/reviews", require("./routes/reviews"));
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
