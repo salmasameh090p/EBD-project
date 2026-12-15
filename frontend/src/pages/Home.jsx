@@ -1,11 +1,16 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 export default function Home() {
   const [where, setWhere] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [adults, setAdults] = useState(1);
   const navigate = useNavigate();
+
+  // not logged in: show the login page first
+  if (!localStorage.getItem("token")) {
+    return <Navigate to="/login" replace />;
+  }
 
   const handleSearch = (e) => {
     e.preventDefault();
