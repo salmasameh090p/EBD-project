@@ -14,6 +14,7 @@ export default function Reviews({ listingId }) {
 
   const [reviews, setReviews] = useState([]);
   const [form, setForm] = useState({ rating: 5, comment: "" });
+  const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -37,21 +38,26 @@ export default function Reviews({ listingId }) {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  // an expired or invalid token sends the user back to the login page
+  const handleUnauthorized = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
+  // one form for both: create a review, or save an edited one
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
     try {
-      const res = await fetch(`${API_URL}/reviews`, {
-        method: "POST",
+      const res = await fetch(editId ? `${API_URL}/reviews/${editId}` : `${API_URL}/reviews`, {
+        method: editId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ listing: listingId, rating: form.rating, comment: form.comment }),
       });
-      // an expired or invalid token sends the user back to the login page
       if (res.status === 401) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        navigate("/login");
+        handleUnauthorized();
         return;
       }
       const data = await res.json();
@@ -59,8 +65,46 @@ export default function Reviews({ listingId }) {
         setError(data.message);
         return;
       }
-      setMessage("Thank you for your review!");
+      setMessage(editId ? "Your review was updated." : "Thank you for your review!");
+      setEditId(null);
       setForm({ rating: 5, comment: "" });
+      loadReviews();
+    } catch {
+      setError("Could not reach the server");
+    }
+  };
+
+  const startEdit = (review) => {
+    setError("");
+    setMessage("");
+    setEditId(review._id);
+    setForm({ rating: review.rating, comment: review.comment || "" });
+  };
+
+  const cancelEdit = () => {
+    setEditId(null);
+    setForm({ rating: 5, comment: "" });
+  };
+
+  const handleDelete = async (id) => {
+    setError("");
+    setMessage("");
+    try {
+      const res = await fetch(`${API_URL}/reviews/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message);
+        return;
+      }
+      setMessage("Your review was deleted.");
+      if (editId === id) cancelEdit();
       loadReviews();
     } catch {
       setError("Could not reach the server");
@@ -97,7 +141,12 @@ export default function Reviews({ listingId }) {
             value={form.comment}
             onChange={handleChange}
           />
-          <button type="submit">Post review</button>
+          <button type="submit">{editId ? "Save changes" : "Post review"}</button>
+          {editId && (
+            <button type="button" onClick={cancelEdit}>
+              Cancel
+            </button>
+          )}
         </form>
       )}
 
@@ -109,6 +158,12 @@ export default function Reviews({ listingId }) {
           <h3>{review.rating} / 5 by {review.traveler ? review.traveler.name : "Deleted user"}</h3>
           {review.comment && <p>{review.comment}</p>}
           <p>{review.createdAt.slice(0, 10)}</p>
+          {user && review.traveler && review.traveler._id === user.id && (
+            <>
+              <button onClick={() => startEdit(review)}>Edit</button>{" "}
+              <button onClick={() => handleDelete(review._id)}>Delete</button>
+            </>
+          )}
         </div>
       ))}
     </div>

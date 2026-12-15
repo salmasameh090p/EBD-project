@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, Navigate } from "react-router-dom";
+import { API_URL } from "../config.js";
 
-const API = "http://localhost:3000/api/listings";
+const API = `${API_URL}/listings`;
 const emptyForm = { type: "stay", title: "", description: "", city: "", price: "", date: "", capacity: "" };
 
 export default function MyListings() {
@@ -24,7 +25,7 @@ export default function MyListings() {
   }, []);
 
   if (!token) {
-        return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });

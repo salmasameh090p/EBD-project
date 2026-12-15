@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import Reviews from "../components/Reviews.jsx";
+import { API_URL } from "../config.js";
 
-const API = "http://localhost:3000/api";
+const API = API_URL;
 
 export default function BookListing() {
   const { id } = useParams();

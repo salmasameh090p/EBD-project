@@ -33,7 +33,8 @@ export default function Login() {
 
   return (
     <div className="auth-card">
-      <h1><h1 id="project-name">Bookaway</h1></h1>
+      <h1 id="project-name">Bookaway</h1>
+      <h2>Log in</h2>
       <form onSubmit={handleSubmit}>
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
         <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
