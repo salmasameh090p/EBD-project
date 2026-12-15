@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { API_URL } from "../config.js";
 
 export default function Listings() {
   const [listings, setListings] = useState([]);
   const [params] = useSearchParams();
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/listings")
+    fetch(`${API_URL}/listings`)
       .then((res) => res.json())
       .then((data) => setListings(data));
   }, []);
