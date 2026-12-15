@@ -70,7 +70,8 @@ form {
 }
 
 input,
-select {
+select,
+textarea {
   padding: 14px;
   font-family: var(--font-body);
   font-size: 16px;
@@ -81,7 +82,8 @@ select {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   outline: 2px solid var(--brand);
   border-color: transparent;
 }

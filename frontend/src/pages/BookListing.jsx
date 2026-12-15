@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
+import Reviews from "../components/Reviews.jsx";
 
 const API = "http://localhost:3000/api";
 
@@ -92,6 +93,9 @@ export default function BookListing() {
       {message && (
         <p>{message} <Link to="/my-bookings">See my bookings</Link></p>
       )}
+
+      <Reviews listingId={id} />
+
       <p><Link to="/listings">Back to listings</Link></p>
     </div>
   );
